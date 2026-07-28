@@ -1,0 +1,32 @@
+[project]
+name = "kgu-openapi"
+version = "1.0.0"
+description = "경기대학교 로그인 및 기본 정보 제공용 OpenAPI"
+readme = "README.md"
+authors = [
+    { name = "narin", email = "narin@kyonggi.ac.kr" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "curl-cffi==0.15.0",
+    "litestar[standard]==2.24.0",
+    "lxml==6.1.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.2,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.16.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
