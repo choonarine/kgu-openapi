@@ -18,6 +18,7 @@ PROFILE_HTML = """
 <html><body>
   <input id="id_firstname" value="Synthetic Student">
   <input id="id_phone" value="010-0000-0000">
+  <input id="id_email" value="synthetic@example.com">
   <input id="id_institution" value="Synthetic College">
   <input id="id_department" value="컴퓨터공학전공">
 </body></html>
@@ -27,6 +28,7 @@ MALFORMED_PROFILE_HTML = b"""
 <html><body>
   <input id="id_firstname" value="Synthetic Student">
   <input id="id_phone" value="010-0000-0000">
+  <input id="id_email" value="synthetic@example.com">
   <input id="id_institution">
   <input id="id_department" value="Synthetic Major">
 </body></html>
@@ -151,6 +153,7 @@ def test_auth_accepts_exact_request_and_returns_compatibility_body(
         {
             "name": "Synthetic Student",
             "phonenumber": "010-0000-0000",
+            "email": "synthetic@example.com",
             "college": "Synthetic College",
             "department": "AI컴퓨터공학부",
             "major": "컴퓨터공학전공",
@@ -158,6 +161,7 @@ def test_auth_accepts_exact_request_and_returns_compatibility_body(
         {
             "name": "Synthetic Student",
             "phonenumber": "010-0000-0000",
+            "email": "synthetic@example.com",
             "college": "Synthetic College",
             "department": None,
             "major": None,
@@ -165,7 +169,7 @@ def test_auth_accepts_exact_request_and_returns_compatibility_body(
     ],
     ids=["classified-major", "nullable-department-and-major"],
 )
-def test_info_returns_exact_five_key_contract_and_allows_nullable_fields(
+def test_info_returns_exact_six_key_contract_and_allows_nullable_fields(
     monkeypatch: pytest.MonkeyPatch,
     app_module: ModuleType,
     parser_module: ModuleType,
@@ -233,6 +237,7 @@ def test_profile_fetch_reuses_one_session_and_disables_redirects(
     assert asdict(result) == {
         "name": "Synthetic Student",
         "phonenumber": "010-0000-0000",
+        "email": "synthetic@example.com",
         "college": "Synthetic College",
         "department": "AI컴퓨터공학부",
         "major": "컴퓨터공학전공",
@@ -437,6 +442,7 @@ def test_parser_extracts_complete_profile_and_classifies_major(
     assert asdict(parser_module.parse_student_info(profile_html)) == {
         "name": "Synthetic Student",
         "phonenumber": "010-0000-0000",
+        "email": "synthetic@example.com",
         "college": "Synthetic College",
         "department": department,
         "major": major,

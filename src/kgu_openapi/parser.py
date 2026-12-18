@@ -13,6 +13,7 @@ class StudentInfo:
 
     name: str
     phonenumber: str
+    email: str
     college: str
     department: str | None
     major: str | None
@@ -72,6 +73,7 @@ def parse_student_info(content: bytes) -> StudentInfo:
         document = html.fromstring(content, parser=html.HTMLParser(encoding="utf-8"))
         name = document.get_element_by_id("id_firstname").attrib["value"]
         phonenumber = document.get_element_by_id("id_phone").attrib["value"]
+        email = document.get_element_by_id("id_email").attrib["value"]
         college = document.get_element_by_id("id_institution").attrib["value"]
         department, major = _classify_major(
             document.get_element_by_id("id_department").attrib["value"]
@@ -79,4 +81,4 @@ def parse_student_info(content: bytes) -> StudentInfo:
     except (KeyError, TypeError, ValueError, etree.ParserError):
         raise ProfileParseError("LMS profile is malformed") from None
 
-    return StudentInfo(name, phonenumber, college, department, major)
+    return StudentInfo(name, phonenumber, email, college, department, major)
